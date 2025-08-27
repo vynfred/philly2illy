@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philly2Illy - Professional DJ Services</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: transparent;
+            padding: 1rem 2rem;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav__logo img {
+            height: 40px;
+        }
+
+        .nav__menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav__link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav__link:hover {
+            color: #7CB342;
+        }
+
+        .nav__toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .nav__menu {
+                display: none;
+            }
+            .nav__toggle {
+                display: block;
+            }
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #333 0%, #666 100%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: 'PLACEHOLDER - Background Image Goes Here';
+            position: absolute;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.3);
+            font-size: 1.2rem;
+            writing-mode: vertical-rl;
+            z-index: 1;
+        }
+
+        .hero__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero__content {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .hero__title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero__subtitle {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero__description {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero__cta {
+            background: linear-gradient(135deg, #fbda2f 0%, #d5a333 100%);
+            color: #333;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(251, 218, 47, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .hero__cta:hover {
+            transform: translateY(-2px);
+        }
+
+
+        
+        /* Media Section */
+        .media {
+            min-height: 100vh;
+            background: linear-gradient(90deg, #1a1a1a 0%, #211f20 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Media Background - Social Background */
+        .media::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('../assets/Philly2illy-website-socialbg.png') center/cover no-repeat;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .media__container {
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .media__title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .media__carousel-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+            z-index: 2;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            min-height: 500px;
+            background: rgba(255, 0, 255, 0.2) !important;
+            border: 2px solid #ff00ff !important;
+        }
+
+        /* Staggered Instagram posts layout */
+        .media__carousel {
+            position: relative;
+            height: 400px;
+            overflow: visible;
+            padding: 2rem 0;
+        }
+
+        .media__carousel-track {
+            position: relative;
+            width: 900px;
+            height: 300px;
+            background: rgba(0, 255, 0, 0.2) !important;
+            border: 2px solid #00ff00 !important;
+            min-height: 300px;
+            margin: 0 auto;
+        }
+
+        .media__slide {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: #0000ff !important;
+            border: 3px solid #ffff00 !important;
+            z-index: 15 !important;
+        }
+
+        .media__slide:hover {
+            transform: scale(1.1) rotate(2deg) !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        /* Staggered positioning for each slide */
+        .media__slide:nth-child(1) {
+            top: 50px;
+            left: 50px;
+            transform: rotate(-5deg);
+        }
+
+        .media__slide:nth-child(2) {
+            top: 120px;
+            left: 200px;
+            transform: rotate(3deg);
+        }
+
+        .media__slide:nth-child(3) {
+            top: 30px;
+            left: 350px;
+            transform: rotate(-2deg);
+        }
+
+        .media__slide:nth-child(4) {
+            top: 150px;
+            left: 500px;
+            transform: rotate(4deg);
+        }
+
+        .media__slide:nth-child(5) {
+            top: 80px;
+            left: 650px;
+            transform: rotate(-3deg);
+        }
+
+        .media__slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media__placeholder {
+            background: #ff0000 !important;
+            border: 3px solid #00ff00 !important;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff !important;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            z-index: 10 !important;
+        }
+
+        .media__placeholder::before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #e1382c, #ea7035);
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .media__placeholder:nth-child(1)::before { content: '1'; }
+        .media__placeholder:nth-child(2)::before { content: '2'; }
+        .media__placeholder:nth-child(3)::before { content: '3'; }
+        .media__placeholder:nth-child(4)::before { content: '4'; }
+        .media__placeholder:nth-child(5)::before { content: '5'; }
+
+
+
+        .media__cta-container {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            text-align: right;
+            z-index: 3;
+        }
+
+        .media__cta {
+            background: linear-gradient(135deg, #e1382c 0%, #ea7035 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 4px 15px rgba(225, 56, 44, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .media__cta:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Carousel Navigation Buttons */
+        .media__nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(225, 56, 44, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .media__nav:hover {
+            background: rgba(225, 56, 44, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .media__nav--left {
+            left: 20px;
+        }
+
+        .media__nav--right {
+            right: 20px;
+        }
+
+
+
+
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="nav">
+            <div class="nav__logo">
+                <img src="../assets/Philly2illy-website-landscapelogo.png" alt="Philly2Illy Logo">
+            </div>
+            <ul class="nav__menu">
+                <li><a href="#about" class="nav__link">About Philly2illy</a></li>
+                <li><a href="#gallery" class="nav__link">Media Gallery</a></li>
+                <li><a href="#contact" class="nav__link">Contact for Booking</a></li>
+            </ul>
+            <button class="nav__toggle">☰</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero__container">
+                <div class="hero__content">
+                    <h1 class="hero__title">Philly2Illy</h1>
+                    <p class="hero__subtitle">Professional DJ Services</p>
+                    <p class="hero__description">DJ Philly2illy is your entertainment to make any event unforgettable. He will get your party going and keep people dancing all night. What more could you want?</p>
+                    <a href="#contact" class="hero__cta">Book Phil</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media Section -->
+        <section id="gallery" class="media">
+            <!-- Paint splash decoration -->
+            <div class="media__paint-splash"></div>
+
+            <div class="media__container">
+                <h2 class="media__title">See Phil in Action</h2>
+
+                <!-- Instagram Carousel - 5 vertical posts side by side -->
+                <div class="media__carousel-container">
+                    <!-- Left Navigation Button -->
+                    <button class="media__nav media__nav--left" aria-label="Previous posts">‹</button>
+
+                    <div class="media__carousel">
+                        <div class="media__carousel-track">
+                            <div class="media__slide">
+                                <div class="media__placeholder">Instagram Post 1</div>
+                            </div>
+                            <div class="media__slide">
+                                <div class="media__placeholder">Instagram Post 2</div>
+                            </div>
+                            <div class="media__slide">
+                                <div class="media__placeholder">Instagram Post 3</div>
+                            </div>
+                            <div class="media__slide">
+                                <div class="media__placeholder">Instagram Post 4</div>
+                            </div>
+                            <div class="media__slide">
+                                <div class="media__placeholder">Instagram Post 5</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Navigation Button -->
+                    <button class="media__nav media__nav--right" aria-label="Next posts">›</button>
+                </div>
+
+                <!-- Button positioned bottom-right -->
+                <div class="media__cta-container">
+                    <a href="https://instagram.com/philly2illy" target="_blank" class="media__cta">See more videos</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Debug logging
+        console.log('Script loaded');
+        console.log('Slides found:', document.querySelectorAll('.media__slide').length);
+        console.log('Placeholders found:', document.querySelectorAll('.media__placeholder').length);
+
+        // Mobile navigation toggle (if needed)
+        const navToggle = document.querySelector('.nav__toggle');
+        const navMenu = document.querySelector('.nav__menu');
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('nav__menu--active');
+            });
+        }
+
+        // Carousel navigation functionality
+        const leftNav = document.querySelector('.media__nav--left');
+        const rightNav = document.querySelector('.media__nav--right');
+        const slides = document.querySelectorAll('.media__slide');
+        let currentSlideSet = 0;
+
+        // For now, just add click handlers that could cycle through different sets of posts
+        if (leftNav) {
+            leftNav.addEventListener('click', () => {
+                console.log('Previous posts clicked');
+                // Future: Load previous set of Instagram posts
+            });
+        }
+
+        if (rightNav) {
+            rightNav.addEventListener('click', () => {
+                console.log('Next posts clicked');
+                // Future: Load next set of Instagram posts
+            });
+        }
+    </script>
+</body>
+</html>

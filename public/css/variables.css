@@ -1,0 +1,136 @@
+/* CSS Custom Properties (Variables) */
+
+:root {
+  /* Colors - Philly2Illy Brand Palette */
+  --color-primary: #7CB342;        /* Vibrant Green (Primary brand) */
+  --color-primary-dark: #689F38;   /* Darker green for hover states */
+  --color-primary-light: #8BC34A;  /* Lighter green for backgrounds */
+
+  --color-secondary: #FF5722;      /* Electric Orange (Secondary) */
+  --color-secondary-dark: #E64A19; /* Darker orange */
+  --color-secondary-light: #FF7043; /* Lighter orange */
+
+  --color-accent: #FFC107;         /* Bright Yellow (Tertiary) */
+  --color-accent-dark: #FFA000;    /* Darker yellow */
+  --color-accent-light: #FFCA28;   /* Lighter yellow */
+
+  --color-highlight: #E91E63;      /* Hot Pink/Red (Accent highlight) */
+  --color-highlight-dark: #C2185B; /* Darker pink */
+
+  --color-text-primary: #FFFFFF;   /* White text (primary on dark) */
+  --color-text-secondary: #CCCCCC; /* Light gray text */
+  --color-text-light: #999999;     /* Lighter text for less emphasis */
+  --color-text-dark: #333333;      /* Dark text for light backgrounds */
+
+  --color-background: #1A1A1A;     /* Dark main background */
+  --color-background-alt: #333333; /* Alternative dark background */
+  --color-background-light: #FFFFFF; /* Light background for contrast */
+  
+  --color-border: #444444;         /* Border color for dark theme */
+  --color-border-dark: #666666;    /* Darker border */
+  --color-border-light: #CCCCCC;   /* Light border for contrast */
+
+  --color-success: #4CAF50;        /* Success messages */
+  --color-error: #F44336;          /* Error messages */
+  --color-warning: #FF9800;        /* Warning messages */
+
+  /* Gradient Colors */
+  --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-highlight) 100%);
+  --gradient-rainbow: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 25%, var(--color-secondary) 50%, var(--color-highlight) 100%);
+  --gradient-dark: linear-gradient(135deg, var(--color-background) 0%, var(--color-background-alt) 100%);
+  --gradient-book-phil: linear-gradient(135deg, #fbda2f 0%, #d5a333 100%);
+  --gradient-media-bg: linear-gradient(90deg, #1a1a1a 0%, #211f20 100%);
+  --gradient-see-more: linear-gradient(135deg, #e1382c 0%, #ea7035 100%);
+  
+  /* Typography */
+  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-mono: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
+  
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  --font-size-6xl: 3.75rem;   /* 60px */
+  
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+  --spacing-3xl: 4rem;     /* 64px */
+  --spacing-4xl: 6rem;     /* 96px */
+  --spacing-5xl: 8rem;     /* 128px */
+  
+  /* Layout */
+  --container-max-width: 1200px;
+  --container-padding: var(--spacing-md);
+  
+  --header-height: 80px;
+  --footer-height: 200px;
+  
+  /* Border Radius */
+  --border-radius-sm: 0.25rem;  /* 4px */
+  --border-radius-md: 0.5rem;   /* 8px */
+  --border-radius-lg: 1rem;     /* 16px */
+  --border-radius-xl: 1.5rem;   /* 24px */
+  --border-radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 300ms ease-in-out;
+  --transition-slow: 500ms ease-in-out;
+  
+  /* Z-index */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  
+  /* Breakpoints (for reference in media queries) */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* Dark mode variables (optional) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #1a202c;
+    --color-background-alt: #2d3748;
+    --color-text-primary: #f7fafc;
+    --color-text-secondary: #a0aec0;
+    --color-border: #4a5568;
+    --color-border-dark: #2d3748;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "philly2illy-dj-website",
+  "version": "1.0.0",
+  "description": "Professional DJ website for Philly2Illy with Firebase hosting and contact form",
+  "main": "index.js",
+  "scripts": {
+    "serve": "firebase emulators:start",
+    "build": "echo 'No build step required for static site'",
+    "deploy": "firebase deploy",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:functions": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "keywords": [
+    "dj",
+    "website",
+    "firebase",
+    "hosting",
+    "contact-form"
+  ],
+  "author": "Philly2Illy",
+  "license": "MIT",
+  "devDependencies": {
+    "firebase-tools": "^14.14.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
