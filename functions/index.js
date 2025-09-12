@@ -18,7 +18,7 @@ const emailConfig = {
 };
 
 // Create reusable transporter object
-const transporter = nodemailer.createTransporter(emailConfig);
+const transporter = nodemailer.createTransport(emailConfig);
 
 // Contact form handler
 exports.contact = functions.https.onRequest(async (req, res) => {

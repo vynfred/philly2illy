@@ -4,6 +4,7 @@
   "description": "Professional DJ website for Philly2Illy with Firebase hosting and contact form",
   "main": "index.js",
   "scripts": {
+    "start": "firebase emulators:start",
     "serve": "firebase emulators:start",
     "build": "echo 'No build step required for static site'",
     "deploy": "firebase deploy",
