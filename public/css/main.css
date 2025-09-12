@@ -18,7 +18,7 @@ body {
   top: 0;
   left: 0;
   right: 0;
-  background: rgba(26, 26, 26, 0.95);
+  background: transparent;
   backdrop-filter: blur(10px);
   z-index: var(--z-header);
   padding: var(--spacing-md) 0;
@@ -141,12 +141,8 @@ body {
 .media {
   padding: var(--spacing-3xl) 0;
   padding-top: calc(var(--spacing-3xl) + 100px); /* Account for fixed header */
-  background: var(--color-background-alt);
+  background: var(--color-background);
   position: relative;
-  background-image: url('../Assets/Philly2illy-website-socialbg.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 
 .media::before {
@@ -323,11 +319,13 @@ body {
   padding-top: calc(var(--spacing-3xl) + 100px); /* Account for fixed header */
   background: var(--color-background);
   position: relative;
-  overflow: visible; /* Allow paint splatters to extend beyond */
+  overflow: hidden; /* Contain paint splatters within section */
+  min-height: 400px; /* Ensure enough height for paint splatters */
 }
 
 .testimonials__container {
   text-align: center;
+  position: relative;
 }
 
 .testimonial__item {
@@ -400,30 +398,34 @@ body {
 }
 
 .testimonials .paint-splatter--red {
-  left: -200px;
-  top: 20%;
-  transform: rotate(-15deg);
-  width: 400px;
-  height: 400px;
-  opacity: 0.8;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 200px;
+  height: 100%;
+  opacity: 1;
   z-index: 0;
+  transform: none; /* No rotation */
 }
 
 .testimonials .paint-splatter--green {
-  right: -200px;
-  top: 20%;
-  transform: rotate(15deg);
-  width: 400px;
-  height: 400px;
-  opacity: 0.8;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 200px;
+  height: 100%;
+  opacity: 1;
   z-index: 0;
+  transform: none; /* No rotation */
 }
 
 /* Contact Section */
 .contact {
   padding: var(--spacing-3xl) 0;
   padding-top: calc(var(--spacing-3xl) + 100px); /* Account for fixed header */
-  background: var(--color-background-alt);
+  background: var(--color-background);
 }
 
 .contact__title {
@@ -541,9 +543,15 @@ body {
 
   .testimonials .paint-splatter--green,
   .testimonials .paint-splatter--red {
-    width: 200px;
-    height: 200px;
-    left: -100px;
-    right: -100px;
+    width: 100px;
+    height: 100%;
+  }
+
+  .testimonials .paint-splatter--red {
+    left: 0;
+  }
+
+  .testimonials .paint-splatter--green {
+    right: 0;
   }
 }
