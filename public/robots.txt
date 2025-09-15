@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://philly2illy.com/sitemap.xml
+
+# Disallow common non-content directories
+Disallow: /css/
+Disallow: /js/
+Disallow: /assets/
+
+# Allow specific asset files that might be useful for SEO
+Allow: /assets/Philly2illy-website-hero.png
+Allow: /assets/Philly2illy-website-landscapelogo.png
