@@ -11,6 +11,7 @@
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, #e1382c 0%, #ea7035 100%);
+  --gradient-secondary: linear-gradient(135deg, #e1382c 0%, #ea7035 100%);
 
   /* Typography */
   --font-family-primary: 'Montserrat', Arial, sans-serif;

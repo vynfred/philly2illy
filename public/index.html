@@ -3,13 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DJ Philly2Illy - Professional DJ Services</title>
+    <!-- Primary SEO Meta Tags -->
+    <title>DJ Philly2Illy - Professional DJ for Hire Boston | Wedding & Event DJ Services</title>
+    <meta name="title" content="DJ Philly2Illy - Professional DJ for Hire Boston | Wedding & Event DJ Services">
+    <meta name="description" content="Professional DJ for hire in Boston. DJ Philly2Illy provides premium wedding DJ, corporate event DJ, and party DJ services. Book Boston's top-rated DJ for unforgettable entertainment.">
+    <meta name="keywords" content="DJ for hire Boston, Boston DJ, wedding DJ Boston, corporate event DJ, party DJ, professional DJ services, DJ Philly2Illy, Boston entertainment, event DJ, Massachusetts DJ">
+    <meta name="author" content="DJ Philly2Illy">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://philly2illy.com/">
+    <meta property="og:title" content="DJ Philly2Illy - Professional DJ for Hire Boston | Wedding & Event DJ Services">
+    <meta property="og:description" content="Professional DJ for hire in Boston. DJ Philly2Illy provides premium wedding DJ, corporate event DJ, and party DJ services. Book Boston's top-rated DJ for unforgettable entertainment.">
+    <meta property="og:image" content="https://philly2illy.com/assets/Philly2illy-website-hero.png">
+    <meta property="og:site_name" content="DJ Philly2Illy">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://philly2illy.com/">
+    <meta property="twitter:title" content="DJ Philly2Illy - Professional DJ for Hire Boston | Wedding & Event DJ Services">
+    <meta property="twitter:description" content="Professional DJ for hire in Boston. DJ Philly2Illy provides premium wedding DJ, corporate event DJ, and party DJ services. Book Boston's top-rated DJ for unforgettable entertainment.">
+    <meta property="twitter:image" content="https://philly2illy.com/assets/Philly2illy-website-hero.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://philly2illy.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/Philly2illy-website-knockout.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/reset.css">
     <link rel="stylesheet" href="css/variables.css">
     <link rel="stylesheet" href="css/main.css">
+
+    <!-- Local Business Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "DJ Philly2Illy",
+      "description": "Professional DJ for hire in Boston providing wedding, corporate event, and party DJ services",
+      "url": "https://philly2illy.com",
+      "telephone": "+1-XXX-XXX-XXXX",
+      "email": "phillipctomlinson@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Boston",
+        "addressRegion": "MA",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "42.3601",
+        "longitude": "-71.0589"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Boston"
+        },
+        {
+          "@type": "State",
+          "name": "Massachusetts"
+        }
+      ],
+      "serviceType": ["Wedding DJ", "Corporate Event DJ", "Party DJ", "Event Entertainment"],
+      "priceRange": "$$",
+      "image": "https://philly2illy.com/assets/Philly2illy-website-hero.png",
+      "sameAs": [
+        "https://www.instagram.com/philly2illy",
+        "https://www.facebook.com/philly2illy"
+      ]
+    }
+    </script>
 </head>
 <body>
     <!-- Header -->
@@ -18,8 +87,8 @@
             <div class="header__container">
                 <div class="header__logo"></div>
                 <nav class="header__nav">
-                    <a href="#about">About Philly2Illy</a>
-                    <a href="#media">Media Gallery</a>
+                    <a href="about.html">About</a>
+                    <a href="testimonials.html">Testimonials</a>
                     <a href="#contact">Contact for Booking</a>
                 </nav>
             </div>
@@ -28,14 +97,34 @@
 
     <!-- Hero Section -->
     <section class="hero" id="about">
+        <div class="hero__video-container">
+            <video class="hero__video" autoplay muted loop playsinline preload="auto" id="heroVideo">
+                <source src="assets/Philly2illy-home-video.mp4" type="video/mp4">
+                <source src="assets/DJ Pilly 2 Illy.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero__overlay"></div>
+        </div>
         <div class="container">
             <div class="hero__container">
-                <div class="hero__content">
-                    <h1 class="hero__title">DJ Philly2Illy</h1>
-                    <p class="hero__subtitle">Your entertainment to make any event unforgettable. Professional DJ services for weddings, corporate events, parties, and special occasions.</p>
-                    <a href="#contact" class="hero__cta">Book Phil</a>
+                <div class="hero__content" id="heroContent">
+                    <div class="hero__intro" id="heroIntro">
+                        <h1 class="hero__title">Professional DJ for Hire Boston - DJ Philly2Illy</h1>
+                        <p class="hero__subtitle">Boston's premier DJ for weddings, corporate events, and parties. DJ Philly2Illy delivers unforgettable entertainment that keeps your guests dancing all night. Professional DJ services in Boston and throughout Massachusetts.</p>
+                        <a href="#contact" class="hero__cta">Book Boston's Top DJ</a>
+                    </div>
+                    <div class="hero__expanded" id="heroExpanded" style="display: none;">
+                        <h1 class="hero__title">About DJ Philly2Illy</h1>
+                        <div class="hero__bio">
+                            <p>Phil Tomlinson, better known as DJ Philly2illy, is a Boston-based entertainer who has been DJing since 2016. He trained as an apprentice under DJ Kidspin for four years before he started DJing his own gigs and venues.</p>
+                            <p>DJ Philly2illy is your entertainment for any event with experience DJing weddings, bar mitzvahs, birthday parties, pool parties, special and corporate events. Philly2illy has extensive music knowledge and as a hiphop dancer, he knows how to get people moving no matter who the party is for. Once people are on their feet, his ability to read the crowd and seamlessly fuse new music alongside classic hits will keep everyone dancing all night.</p>
+                        </div>
+                        <div class="hero__actions">
+                            <a href="#contact" class="hero__cta">Book Phil</a>
+                            <button class="hero__read-less" id="readLessBtn">Go back</button>
+                        </div>
+                    </div>
                 </div>
-                <div class="hero__image"></div>
             </div>
         </div>
     </section>
@@ -49,82 +138,42 @@
                 <div class="media__carousel-track" id="carouselTrack">
                     <div class="media__carousel-slide">
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/ff6b35/ffffff?text=Wedding+DJ" alt="Wedding DJ Performance">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Wedding Reception</h3>
-                                <p class="media__post-description">Johnson Wedding - Perfect night!</p>
-                            </div>
+                            <video src="assets/social/social post 1.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/e1382c/ffffff?text=Corporate+Event" alt="Corporate Event">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Corporate Party</h3>
-                                <p class="media__post-description">Tech company annual celebration</p>
-                            </div>
+                            <video src="assets/social/social post 2.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/ea7035/ffffff?text=Birthday+Party" alt="Birthday Party">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">50th Birthday</h3>
-                                <p class="media__post-description">Amazing birthday celebration</p>
-                            </div>
+                            <video src="assets/social/social post 3.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/ff6b35/ffffff?text=Club+Night" alt="Club Performance">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Club Night</h3>
-                                <p class="media__post-description">Saturday night energy!</p>
-                            </div>
+                            <video src="assets/social/social post 4.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/e1382c/ffffff?text=Private+Event" alt="Private Event">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Private Event</h3>
-                                <p class="media__post-description">Exclusive house party</p>
-                            </div>
+                            <video src="assets/social/social post 5.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                     </div>
                     <div class="media__carousel-slide">
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/ea7035/ffffff?text=Graduation" alt="Graduation Party">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Graduation Party</h3>
-                                <p class="media__post-description">Class of 2024 celebration</p>
-                            </div>
+                            <video src="assets/social/social post 6.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/ff6b35/ffffff?text=Anniversary" alt="Anniversary">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Anniversary</h3>
-                                <p class="media__post-description">25 years together!</p>
-                            </div>
+                            <video src="assets/social/social post 7.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/e1382c/ffffff?text=Holiday+Party" alt="Holiday Party">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Holiday Party</h3>
-                                <p class="media__post-description">Christmas celebration</p>
-                            </div>
+                            <video src="assets/social/social post 8.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/ea7035/ffffff?text=Fundraiser" alt="Fundraiser Event">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Charity Fundraiser</h3>
-                                <p class="media__post-description">Music for a great cause</p>
-                            </div>
+                            <video src="assets/social/social post 9.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                         <div class="media__post">
-                            <img src="https://via.placeholder.com/180x336/ff6b35/ffffff?text=Festival" alt="Festival">
-                            <div class="media__post-overlay">
-                                <h3 class="media__post-title">Music Festival</h3>
-                                <p class="media__post-description">Summer festival vibes</p>
-                            </div>
+                            <video src="assets/social/social post 10.mp4" muted loop playsinline preload="metadata"></video>
                         </div>
                     </div>
                 </div>
                 <button class="media__carousel-btn media__carousel-btn--next">›</button>
             </div>
-            <a href="#" class="media__cta">See more videos</a>
+            <a href="https://instagram.com/djphilly2illy" target="_blank" rel="noopener noreferrer" class="media__cta">See more of Phil</a>
         </div>
     </section>
 
@@ -132,20 +181,33 @@
     <section class="testimonials">
         <div class="container">
             <div class="testimonials__container">
+                <div class="testimonial__item active">
+                    <p class="testimonial__quote">"I had the pleasure of having DJ Philly2illy bring the vibes to my luxury barbershop and let me tell you he DELIVERED. From the moment he set up to the last track he played, Philly kept the energy on point and the experience elevated. His professionalism, style, and sound were a perfect match for the upscale environment we aim to create. Not only did he represent himself and his brand flawlessly, he enhanced ours in the process. Can't wait to have him back. Salute to you, Philly keep shining!"</p>
+                    <div class="testimonial__author">Luxury Cutz Barbershop</div>
+                    <div class="testimonial__event">Middleboro, MA</div>
+                </div>
                 <div class="testimonial__item">
-                    <p class="testimonial__quote">"Phil made our wedding absolutely perfect! The music selection was spot-on and kept everyone dancing all night long."</p>
-                    <div class="testimonial__author">Sarah & Mike Johnson</div>
-                    <div class="testimonial__event">Wedding Reception • Philadelphia, PA</div>
+                    <p class="testimonial__quote">"DJ Philly was the true life of the party for my mom's 50th birthday celebration! From the moment the music started, his energy was electric and contagious. He's a true professional who knows how to read the crowd and keep everyone on their feet all night long. What stood out the most was how genuine he was—not only did he bring the music, but he brought the joy and connection that made the night unforgettable. By the end of the evening, it felt like he wasn't just our DJ, but a friend who had become part of the family."</p>
+                    <div class="testimonial__author">Gabriel Moreton</div>
+                    <div class="testimonial__event">50th Birthday Party</div>
+                </div>
+                <div class="testimonial__item">
+                    <p class="testimonial__quote">"Phil had our wedding LIT, literally and figuratively. Prior to our big day, he was great at communicating needs and adjusting to our ever changing timeline. Day of was flawless! Ceremony went off without a hitch and he made sure to play our faves all night. He was also so good at adjusting to the crowd, making transitions so easily to keep the party going. He had people dancing, and the lights going, all night long. Truly appreciate him so much!! BOOK HIM!!"</p>
+                    <div class="testimonial__author">Charlene and Jake Lyons</div>
+                    <div class="testimonial__event">Wedding</div>
                 </div>
                 <div class="testimonial__dots">
                     <div class="testimonial__dot active"></div>
                     <div class="testimonial__dot"></div>
                     <div class="testimonial__dot"></div>
                 </div>
+                <div class="testimonial__view-all">
+                    <a href="testimonials.html" class="btn btn--secondary">View All Testimonials</a>
+                </div>
             </div>
-            <div class="paint-splatter paint-splatter--green"></div>
-            <div class="paint-splatter paint-splatter--red"></div>
         </div>
+        <div class="paint-splatter paint-splatter--red"></div>
+        <div class="paint-splatter paint-splatter--green"></div>
     </section>
 
     <!-- Contact -->
@@ -153,7 +215,9 @@
         <div class="container">
             <h2 class="contact__title">Contact for Booking</h2>
             <div class="contact__container">
-                <form class="contact__form" id="contactForm">
+                <form class="contact__form" id="contactForm" action="https://formspree.io/f/myzdaknl" method="POST">
+                    <input type="hidden" name="_subject" value="New booking inquiry from Philly2Illy website">
+                    <input type="hidden" name="_captcha" value="false">
                     <div class="form__group">
                         <label class="form__label" for="name">Name</label>
                         <input type="text" id="name" name="name" required>
@@ -182,10 +246,57 @@
                     </div>
                     <button type="submit" class="form__submit">Submit</button>
                 </form>
-                <div class="contact__image"></div>
+                <div class="contact__image">
+                    <div class="contact__image-bg"></div>
+                    <div class="contact__image-photo"></div>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <!-- Philly2Illy LLC -->
+                <div class="footer__section footer__section--company">
+                    <h3 class="footer__company-title">Philly2illy LLC</h3>
+                    <div class="footer__logo-circle">
+                        <img src="assets/Philly2illy-LLC.png" alt="Philly2Illy LLC Logo">
+                    </div>
+                </div>
+
+                <!-- Partners Section -->
+                <div class="footer__section footer__section--partners">
+                    <h3 class="footer__partners-title">SPECIAL THANKS TO MY PARTNERS AND FRIENDS</h3>
+                    <div class="footer__partners-logos">
+                        <a href="https://www.northernlightsentertainment.com/" target="_blank" rel="noopener noreferrer" class="footer__partner-link">
+                            <img src="assets/NorthernLights logo.png" alt="Northern Lights Entertainment" class="footer__partner-logo">
+                        </a>
+                        <a href="https://www.coveringnewengland.com/" target="_blank" rel="noopener noreferrer" class="footer__partner-link">
+                            <img src="assets/CNE logo.png" alt="Covering New England" class="footer__partner-logo">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Credits -->
+                <div class="footer__section footer__section--credits">
+                    <div class="footer__credit">
+                        <span class="footer__credit-label">WEB DEVELOPMENT</span>
+                        <a href="https://vynfred.com" target="_blank" rel="noopener noreferrer" class="footer__credit-link">Wilfred Hirst</a>
+                    </div>
+                    <div class="footer__credit">
+                        <span class="footer__credit-label">WEB DESIGN</span>
+                        <a href="https://natalieschiera.com/" target="_blank" rel="noopener noreferrer" class="footer__credit-link">Natalie Schiera</a>
+                    </div>
+                    <div class="footer__credit">
+                        <span class="footer__credit-label">VIDEO</span>
+                        <span class="footer__credit-text">Afrolia Productions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
 
     <script src="js/main.js"></script>
 </body>

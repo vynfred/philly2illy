@@ -1,5 +1,36 @@
 // Media Carousel Functionality
 document.addEventListener('DOMContentLoaded', function() {
+    // Hero Video Functionality
+    const heroVideo = document.getElementById('heroVideo');
+    if (heroVideo) {
+        // Force video to load and play immediately
+        heroVideo.load();
+
+        // Try to play as soon as possible
+        heroVideo.addEventListener('canplay', function() {
+            console.log('Hero video can play');
+            heroVideo.play().catch(e => {
+                console.log('Hero video autoplay failed:', e);
+                // If autoplay fails, try to play on user interaction
+                document.addEventListener('click', function() {
+                    heroVideo.play().catch(e => console.log('Hero video play failed:', e));
+                }, { once: true });
+            });
+        });
+
+        // Add error handling
+        heroVideo.addEventListener('error', function(e) {
+            console.error('Hero video error:', e);
+            // Fallback: show a solid background
+            const videoContainer = document.querySelector('.hero__video-container');
+            if (videoContainer) {
+                videoContainer.style.background = '#000000';
+            }
+        });
+
+        // Immediate play attempt
+        heroVideo.play().catch(e => console.log('Initial play attempt failed:', e));
+    }
     const slides = document.querySelectorAll('.media__carousel-slide');
     const prevBtn = document.querySelector('.media__carousel-btn--prev');
     const nextBtn = document.querySelector('.media__carousel-btn--next');
@@ -27,24 +58,196 @@ document.addEventListener('DOMContentLoaded', function() {
     if (nextBtn) nextBtn.addEventListener('click', nextSlide);
     if (prevBtn) prevBtn.addEventListener('click', prevSlide);
 
-    // Auto-advance carousel every 6 seconds
-    setInterval(nextSlide, 6000);
+    // Manual navigation only - no auto-advance
+
+    // Click on side videos to navigate to them
+    const mediaSlides = document.querySelectorAll('.media__carousel-slide');
+    mediaSlides.forEach((slide, slideIndex) => {
+        const posts = slide.querySelectorAll('.media__post');
+        posts.forEach((post, postIndex) => {
+            // Only make side videos (not center) clickable for navigation
+            if (postIndex !== 2) { // Center is index 2
+                post.addEventListener('click', function() {
+                    // Calculate which slide to show based on clicked video position
+                    let targetSlide = currentSlide;
+                    if (postIndex < 2) {
+                        // Clicked on left side, go to previous slide
+                        targetSlide = (currentSlide - 1 + slides.length) % slides.length;
+                    } else if (postIndex > 2) {
+                        // Clicked on right side, go to next slide
+                        targetSlide = (currentSlide + 1) % slides.length;
+                    }
+                    currentSlide = targetSlide;
+                    showSlide(currentSlide);
+                });
+            }
+        });
+    });
+
+    // Video interaction handling
+    const videos = document.querySelectorAll('.media__post video');
+    videos.forEach(video => {
+        // Play video on hover
+        video.addEventListener('mouseenter', function() {
+            this.play().catch(e => console.log('Video play failed:', e));
+        });
+
+        // Pause video when not hovering
+        video.addEventListener('mouseleave', function() {
+            this.pause();
+            this.currentTime = 0; // Reset to beginning
+        });
+
+        // Click to play/pause
+        video.addEventListener('click', function() {
+            if (this.paused) {
+                this.play().catch(e => console.log('Video play failed:', e));
+            } else {
+                this.pause();
+            }
+        });
+    });
+
+    // Hero Read More/Less Functionality
+    const readMoreBtn = document.getElementById('readMoreBtn');
+    const readLessBtn = document.getElementById('readLessBtn');
+    const heroIntro = document.getElementById('heroIntro');
+    const heroExpanded = document.getElementById('heroExpanded');
+
+    if (readMoreBtn && readLessBtn && heroIntro && heroExpanded) {
+        readMoreBtn.addEventListener('click', function() {
+            heroIntro.style.display = 'none';
+            heroExpanded.style.display = 'block';
+        });
+
+        readLessBtn.addEventListener('click', function() {
+            heroExpanded.style.display = 'none';
+            heroIntro.style.display = 'block';
+        });
+    }
+
+    // Testimonials Carousel
+    const testimonialItems = document.querySelectorAll('.testimonial__item');
+    const testimonialDots = document.querySelectorAll('.testimonial__dot');
+    let currentTestimonial = 0;
+
+    function showTestimonial(index) {
+        testimonialItems.forEach((item, i) => {
+            item.classList.toggle('active', i === index);
+        });
+        testimonialDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === index);
+        });
+    }
+
+    function nextTestimonial() {
+        currentTestimonial = (currentTestimonial + 1) % testimonialItems.length;
+        showTestimonial(currentTestimonial);
+    }
+
+    // Add click handlers to dots for manual navigation
+    if (testimonialItems.length > 0) {
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                showTestimonial(currentTestimonial);
+            });
+        });
+
+        // Auto-advance testimonials every 8 seconds
+        setInterval(nextTestimonial, 8000);
+    }
+
+
+
+    // Function to show thank you message
+    function showThankYouMessage(form) {
+        // Create thank you message element
+        const thankYouMessage = document.createElement('div');
+        thankYouMessage.className = 'contact__thank-you';
+        thankYouMessage.innerHTML = `
+            <div class="contact__thank-you-content">
+                <h3>Thank You!</h3>
+                <p>Your message has been sent successfully. Phil will get back to you soon!</p>
+                <button class="btn btn--secondary contact__new-message-btn">Send Another Message</button>
+            </div>
+        `;
+
+        // Hide the form and show thank you message
+        form.style.display = 'none';
+        form.parentNode.appendChild(thankYouMessage);
+
+        // Add click handler to "Send Another Message" button
+        const newMessageBtn = thankYouMessage.querySelector('.contact__new-message-btn');
+        newMessageBtn.addEventListener('click', function() {
+            form.style.display = 'block';
+            thankYouMessage.remove();
+            form.reset();
+        });
+    }
+
+    // Check for success parameter in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success') === 'true') {
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            showThankYouMessage(contactForm);
+        }
+        // Remove success parameter from URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
 
     // Contact Form Handling
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            const formData = new FormData(contactForm);
-            const data = Object.fromEntries(formData);
-            
-            // Here you would typically send the data to your backend
-            console.log('Form submitted:', data);
-            alert('Thank you for your message! We\'ll get back to you soon.');
-            
-            // Reset form
-            contactForm.reset();
+
+            const submitButton = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+
+            // Show loading state
+            submitButton.textContent = 'Sending...';
+            submitButton.disabled = true;
+
+            try {
+                const formData = new FormData(contactForm);
+
+                // Validate required fields
+                const name = formData.get('name') || '';
+                const email = formData.get('email') || '';
+
+                if (!name || !email) {
+                    alert('Please fill in your name and email address.');
+                    return;
+                }
+
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    showThankYouMessage(contactForm);
+                } else {
+                    const data = await response.json();
+                    if (data.errors) {
+                        alert('There was an error with your submission: ' + data.errors.map(error => error.message).join(', '));
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                }
+            } catch (error) {
+                console.error('Form submission error:', error);
+                alert('Sorry, there was an error sending your message. Please try again or contact Phil directly at phillipctomlinson@gmail.com');
+            } finally {
+                // Reset button state
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }
         });
     }
 
@@ -54,7 +257,7 @@ document.addEventListener('DOMContentLoaded', function() {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
-                const headerHeight = 100; // Fixed header height
+                const headerHeight = 80; // Fixed header height
                 const targetPosition = target.offsetTop - headerHeight;
 
                 window.scrollTo({
