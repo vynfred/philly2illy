@@ -29,35 +29,82 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Media Carousel Functionality
     // Hero Video Functionality
-    const heroVideo = document.getElementById('heroVideo');
-    if (heroVideo) {
-        // Force video to load and play immediately
-        heroVideo.load();
+    const heroVideoDesktop = document.getElementById('heroVideoDesktop');
+    const heroVideoMobile = document.getElementById('heroVideoMobile');
+    const videoLoading = document.getElementById('videoLoading');
 
-        // Try to play as soon as possible
-        heroVideo.addEventListener('canplay', function() {
-            console.log('Hero video can play');
-            heroVideo.play().catch(e => {
+    // Determine which video to use based on screen size
+    function getCurrentVideo() {
+        return window.innerWidth > 768 ? heroVideoDesktop : heroVideoMobile;
+    }
+
+    function setupVideo(video) {
+        if (!video) return;
+
+        // Function to hide loading spinner
+        function hideLoadingSpinner() {
+            video.classList.add('loaded');
+            if (videoLoading) {
+                videoLoading.classList.add('hidden');
+                videoLoading.style.display = 'none';
+            }
+        }
+
+        // Multiple event listeners to ensure spinner is hidden
+        video.addEventListener('canplay', function() {
+            video.play().catch(e => {
                 console.log('Hero video autoplay failed:', e);
                 // If autoplay fails, try to play on user interaction
                 document.addEventListener('click', function() {
-                    heroVideo.play().catch(e => console.log('Hero video play failed:', e));
+                    video.play().catch(e => console.log('Hero video play failed:', e));
                 }, { once: true });
             });
         });
 
+        // Hide loading spinner when video starts playing
+        video.addEventListener('playing', hideLoadingSpinner);
+
+        // Also hide on loadeddata (when first frame is loaded)
+        video.addEventListener('loadeddata', hideLoadingSpinner);
+
         // Add error handling
-        heroVideo.addEventListener('error', function(e) {
+        video.addEventListener('error', function(e) {
             console.error('Hero video error:', e);
-            // Fallback: show a solid background
-            const videoContainer = document.querySelector('.hero__video-container');
-            if (videoContainer) {
-                videoContainer.style.background = '#000000';
-            }
+            hideLoadingSpinner();
         });
 
-        // Immediate play attempt
-        heroVideo.play().catch(e => console.log('Initial play attempt failed:', e));
+        // Load and try to play
+        video.load();
+        video.play().catch(e => console.log('Initial play attempt failed:', e));
+    }
+
+    if ((heroVideoDesktop || heroVideoMobile) && videoLoading) {
+        // Show loading spinner initially
+        videoLoading.style.display = 'flex';
+
+        // Setup both videos
+        setupVideo(heroVideoDesktop);
+        setupVideo(heroVideoMobile);
+
+        // Hide after a timeout as fallback
+        setTimeout(function() {
+            const currentVideo = getCurrentVideo();
+            if (currentVideo && !currentVideo.paused) {
+                currentVideo.classList.add('loaded');
+                if (videoLoading) {
+                    videoLoading.classList.add('hidden');
+                    videoLoading.style.display = 'none';
+                }
+            }
+        }, 3000);
+
+        // Handle window resize to switch videos if needed
+        window.addEventListener('resize', function() {
+            const currentVideo = getCurrentVideo();
+            if (currentVideo && currentVideo.paused) {
+                currentVideo.play().catch(e => console.log('Video play on resize failed:', e));
+            }
+        });
     }
     const slides = document.querySelectorAll('.media__carousel-slide');
     const prevBtn = document.querySelector('.media__carousel-btn--prev');
@@ -114,25 +161,56 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Video interaction handling
     const videos = document.querySelectorAll('.media__post video');
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
     videos.forEach(video => {
-        // Play video on hover
-        video.addEventListener('mouseenter', function() {
-            this.play().catch(e => console.log('Video play failed:', e));
-        });
+        // Load video metadata
+        video.load();
 
-        // Pause video when not hovering
-        video.addEventListener('mouseleave', function() {
-            this.pause();
-            this.currentTime = 0; // Reset to beginning
-        });
+        // For mobile devices, use click to play/pause
+        if (isMobile) {
+            // Try to load the first frame
+            video.addEventListener('loadedmetadata', function() {
+                this.currentTime = 0.1; // Load first frame
+            });
 
-        // Click to play/pause
-        video.addEventListener('click', function() {
-            if (this.paused) {
+            video.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (this.paused) {
+                    this.play().catch(e => console.log('Video play failed:', e));
+                } else {
+                    this.pause();
+                }
+            });
+        } else {
+            // Desktop: hover to play
+            video.addEventListener('mouseenter', function() {
                 this.play().catch(e => console.log('Video play failed:', e));
-            } else {
+            });
+
+            video.addEventListener('mouseleave', function() {
                 this.pause();
-            }
+                this.currentTime = 0; // Reset to beginning
+            });
+
+            // Click to play/pause for desktop too
+            video.addEventListener('click', function() {
+                if (this.paused) {
+                    this.play().catch(e => console.log('Video play failed:', e));
+                } else {
+                    this.pause();
+                }
+            });
+        }
+
+        // Handle video loading errors
+        video.addEventListener('error', function(e) {
+            console.log('Video loading error:', e);
+        });
+
+        // Ensure video is ready
+        video.addEventListener('canplaythrough', function() {
+            this.style.opacity = '1';
         });
     });
 
@@ -182,8 +260,8 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
 
-        // Auto-advance testimonials every 8 seconds
-        setInterval(nextTestimonial, 8000);
+        // Auto-advance testimonials every 32 seconds (4x longer)
+        setInterval(nextTestimonial, 32000);
     }
 
 
@@ -219,6 +297,15 @@ document.addEventListener('DOMContentLoaded', function() {
     if (urlParams.get('success') === 'true') {
         const contactForm = document.getElementById('contactForm');
         if (contactForm) {
+            // Track form submission from URL parameter (return visits)
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'form_submit_return', {
+                    event_category: 'Contact',
+                    event_label: 'Contact Form Return Visit',
+                    value: 1
+                });
+            }
+
             showThankYouMessage(contactForm);
         }
         // Remove success parameter from URL
@@ -259,6 +346,22 @@ document.addEventListener('DOMContentLoaded', function() {
                 });
 
                 if (response.ok) {
+                    // Track successful form submission in Google Analytics
+                    if (typeof gtag !== 'undefined') {
+                        gtag('event', 'form_submit', {
+                            event_category: 'Contact',
+                            event_label: 'Contact Form Submission',
+                            value: 1
+                        });
+
+                        // Also track as a conversion
+                        gtag('event', 'conversion', {
+                            send_to: 'G-CZNZM8WS2H',
+                            event_category: 'Lead',
+                            event_label: 'Contact Form Lead'
+                        });
+                    }
+
                     showThankYouMessage(contactForm);
                 } else {
                     const data = await response.json();
@@ -291,6 +394,63 @@ document.addEventListener('DOMContentLoaded', function() {
                 window.scrollTo({
                     top: targetPosition,
                     behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Google Analytics Event Tracking for CTA buttons
+    // Track "Book Boston's Top DJ" button clicks
+    const ctaButtons = document.querySelectorAll('.hero__cta, .btn[href*="contact"], a[href="#contact"]');
+    ctaButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                    event_category: 'CTA',
+                    event_label: 'Book DJ Button Click',
+                    event_action: 'click'
+                });
+            }
+        });
+    });
+
+    // Track "See more of Phil" button clicks
+    const socialCTA = document.querySelector('.media__cta');
+    if (socialCTA) {
+        socialCTA.addEventListener('click', function() {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                    event_category: 'Social',
+                    event_label: 'Instagram Link Click',
+                    event_action: 'external_link'
+                });
+            }
+        });
+    }
+
+    // Track phone number clicks (if any)
+    const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+    phoneLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                    event_category: 'Contact',
+                    event_label: 'Phone Number Click',
+                    event_action: 'phone_call'
+                });
+            }
+        });
+    });
+
+    // Track email clicks
+    const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
+    emailLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'click', {
+                    event_category: 'Contact',
+                    event_label: 'Email Link Click',
+                    event_action: 'email'
                 });
             }
         });
