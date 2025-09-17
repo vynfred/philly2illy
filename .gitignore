@@ -1,1 +1,10 @@
 node_modules
+
+# Large video files (deployed to Firebase, not stored in Git)
+public/assets/*.mp4
+public/assets/social/*.mp4
+
+# Large image files (optional - you can choose to include or exclude)
+# public/assets/*.png
+# public/assets/*.jpg
+# public/assets/*.jpeg

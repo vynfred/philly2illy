@@ -163,54 +163,85 @@ document.addEventListener('DOMContentLoaded', function() {
     const videos = document.querySelectorAll('.media__post video');
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
-    videos.forEach(video => {
-        // Load video metadata
-        video.load();
+    videos.forEach((video, index) => {
+        // Set initial opacity to 0 for smooth loading
+        video.style.opacity = '0';
+        video.style.transition = 'opacity 0.3s ease';
 
-        // For mobile devices, use click to play/pause
-        if (isMobile) {
-            // Try to load the first frame
-            video.addEventListener('loadedmetadata', function() {
-                this.currentTime = 0.1; // Load first frame
+        // Load first frame immediately
+        video.addEventListener('loadedmetadata', function() {
+            // Set to first frame and show video
+            this.currentTime = 0.1;
+            this.style.opacity = '1';
+        });
+
+        // Progressive loading strategy
+        if (index < 3) {
+            // Load first 3 videos immediately
+            video.preload = 'auto';
+            video.load();
+        } else {
+            // Load others on demand
+            video.preload = 'metadata';
+        }
+
+        // Intersection Observer for lazy loading
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const vid = entry.target;
+                    if (vid.preload === 'metadata') {
+                        vid.preload = 'auto';
+                        vid.load();
+                    }
+                }
             });
+        }, { threshold: 0.1 });
 
+        observer.observe(video);
+
+        if (isMobile) {
+            // Mobile: Click to play/pause, no autoplay on hover
             video.addEventListener('click', function(e) {
                 e.preventDefault();
                 if (this.paused) {
+                    // Pause all other videos first
+                    videos.forEach(v => {
+                        if (v !== this && !v.paused) {
+                            v.pause();
+                            v.currentTime = 0;
+                        }
+                    });
                     this.play().catch(e => console.log('Video play failed:', e));
                 } else {
                     this.pause();
+                    this.currentTime = 0;
                 }
             });
         } else {
             // Desktop: hover to play
             video.addEventListener('mouseenter', function() {
+                // Pause all other videos first
+                videos.forEach(v => {
+                    if (v !== this && !v.paused) {
+                        v.pause();
+                        v.currentTime = 0;
+                    }
+                });
                 this.play().catch(e => console.log('Video play failed:', e));
             });
 
             video.addEventListener('mouseleave', function() {
                 this.pause();
-                this.currentTime = 0; // Reset to beginning
-            });
-
-            // Click to play/pause for desktop too
-            video.addEventListener('click', function() {
-                if (this.paused) {
-                    this.play().catch(e => console.log('Video play failed:', e));
-                } else {
-                    this.pause();
-                }
+                this.currentTime = 0;
             });
         }
 
-        // Handle video loading errors
+        // Handle video loading errors gracefully
         video.addEventListener('error', function(e) {
             console.log('Video loading error:', e);
-        });
-
-        // Ensure video is ready
-        video.addEventListener('canplaythrough', function() {
-            this.style.opacity = '1';
+            this.style.opacity = '0.5';
+            this.style.backgroundColor = '#333';
         });
     });
 
